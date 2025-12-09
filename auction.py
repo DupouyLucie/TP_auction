@@ -29,6 +29,17 @@ class Auction():
     def Display_winner(self,winner,standing_bid):
             self.cli.display("\n~~~~~~~~\n")
             self.cli.display(f"Winner is {winner}. Winning bid is {standing_bid}.")
+    
+    def auction_loop(self, opening_bid, bidders):
+        raise NotImplementedError("subclasses must implemented this method")
+
+    def play(self, type):
+        opening_bid=self.oppening(type)
+        bidders=self.bidders_list()
+        standing_bid = opening_bid
+        winner = None
+        self.auction_loop(opening_bid, bidders)
+        self.Display_winner(winner,standing_bid)
 
 if __name__ == "__main__":
     auction = Auction()
