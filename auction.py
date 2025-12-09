@@ -6,7 +6,14 @@ from utils import Cli
 class Auction():
     def __init__(self, cli=None):
         self.cli = cli if cli else Cli()
-        
+    
+    def oppening(self,type):
+        self.cli.display(f"Started auction of type: {type}")
+        opening_bid = self.cli.prompt('Please enter the amount for the opening bid:')
+        opening_bid = int(opening_bid)
+        self.cli.display(f"Opening bid is: {opening_bid}")
+        return opening_bid
+
     def bidders_list(self):
         bidders = []
         for index in count(1):
