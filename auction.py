@@ -36,9 +36,8 @@ class Auction():
     def play(self, type):
         opening_bid=self.oppening(type)
         bidders=self.bidders_list()
-        standing_bid = opening_bid
         winner = None
-        self.auction_loop(opening_bid, bidders)
+        standing_bid,winner=self.auction_loop(opening_bid, bidders)
         self.Display_winner(winner,standing_bid)
 
 if __name__ == "__main__":
